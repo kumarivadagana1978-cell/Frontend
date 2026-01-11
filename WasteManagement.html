@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Management Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    .section h2 {
+      color: #27ae60;
+      margin-bottom: 10px;
+    }
+
+    .tips ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2ecc71;
+    }
+
+    .report-item {
+      background: #ecf0f1;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Waste Management Awareness & Reporting Portal</h1>
+
+  <div class="container">
+    <!-- Awareness Section -->
+    <div class="section tips">
+      <h2>Awareness Tips</h2>
+      <ul>
+        <li>Segregate waste into biodegradable and non-biodegradable.</li>
+        <li>Recycle plastics, paper, and metals whenever possible.</li>
+        <li>Compost kitchen waste to reduce landfill load.</li>
+        <li>Avoid single-use plastics; switch to reusable items.</li>
+        <li>Report illegal dumping to local authorities.</li>
+      </ul>
+    </div>
+
+    <!-- Reporting Section -->
+    <div class="section report">
+      <h2>Report Waste Issue</h2>
+      <input type="text" id="location" placeholder="Location">
+      <textarea id="description" placeholder="Describe the issue"></textarea>
+      <button onclick="addReport()">Submit Report</button>
+      <h3>Submitted Reports</h3>
+      <div id="reportList"></div>
+    </div>
+  </div>
+
+  <script>
+    let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+    function renderReports() {
+      const reportList = document.getElementById("reportList");
+      reportList.innerHTML = "";
+      reports.forEach((report, index) => {
+        const div = document.createElement("div");
+        div.className = "report-item";
+        div.innerHTML = `<strong>${report.location}</strong><br>${report.description}`;
+        reportList.appendChild(div);
+      });
+    }
+
+    function addReport() {
+      const location = document.getElementById("location").value;
+      const description = document.getElementById("description").value;
+      if (location && description) {
+        reports.push({ location, description });
+        localStorage.setItem("reports", JSON.stringify(reports));
+        renderReports();
+        document.getElementById("location").value = "";
+        document.getElementById("description").value = "";
+      } else {
+        alert("Please enter both location and description!");
+      }
+    }
+    renderReports();
+  </script>
+</body>
+</head>
+</html>
